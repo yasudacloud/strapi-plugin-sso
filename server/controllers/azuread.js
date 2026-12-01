@@ -1,5 +1,6 @@
 import {Buffer} from 'buffer';
 import { getJson, postForm } from '../utils/http.js';
+import { assertAzureAdSingleTenant } from '../utils/email-verification.js';
 import { randomUUID, getRandomValues } from "node:crypto";
 import pkceChallenge from "pkce-challenge";
 
@@ -80,6 +81,9 @@ async function azureAdSignInCallback(ctx) {
   params.append("code_verifier", ctx.session.codeVerifier);
 
   try {
+    // Emails from other tenants cannot be trusted to select an admin account
+    assertAzureAdSingleTenant(config);
+
     const tokenEndpoint = OAUTH_TOKEN_ENDPOINT(config["AZUREAD_TENANT_ID"]);
     const response = await postForm(tokenEndpoint, params);
     const userResponse = await getJson(OAUTH_USER_INFO_ENDPOINT, {

@@ -74,6 +74,7 @@ module.exports = ({env}) => ({
       AZUREAD_OAUTH_CLIENT_ID: '[Client ID created in AzureAD]', // [Application (client) ID]
       AZUREAD_OAUTH_CLIENT_SECRET: '[Client Secret created in AzureAD]',
       AZUREAD_SCOPE: 'user.read', // https://learn.microsoft.com/en-us/graph/permissions-reference
+      AZUREAD_ALLOW_MULTI_TENANT: false, // keep false; 'common'/'organizations'/'consumers' tenants are refused
 
       // OpenID Connect
       OIDC_REDIRECT_URI: 'http://localhost:1337/strapi-plugin-sso/oidc/callback', // URI after successful login
@@ -90,6 +91,7 @@ module.exports = ({env}) => ({
       // customizable username arguments
       OIDC_FAMILY_NAME_FIELD: 'family_name',
       OIDC_GIVEN_NAME_FIELD: 'given_name',
+      OIDC_REQUIRE_EMAIL_VERIFIED: true, // reject unverified emails (recommended)
 
       USE_WHITELIST: true // allow authentication only at the specified email address.
     }

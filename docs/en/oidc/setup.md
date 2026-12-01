@@ -23,6 +23,7 @@ Depending on your OIDC Provider the setup may vary.
 | OIDC_GRANT_TYPE | - | authorization_code |
 | OIDC_FAMILY_NAME_FIELD| - | family_name |
 | OIDC_GIVEN_NAME_FIELD | - | given_name |
+| OIDC_REQUIRE_EMAIL_VERIFIED | - | true |
 
 ### edit config/plugins.js
 ```javascript
@@ -45,10 +46,20 @@ module.exports = ({env}) => ({
       // customizable username arguments
       OIDC_FAMILY_NAME_FIELD: 'family_name',
       OIDC_GIVEN_NAME_FIELD: 'given_name',
+      // Reject sign-in unless the provider returns email_verified: true (recommended)
+      OIDC_REQUIRE_EMAIL_VERIFIED: true,
     }
   }
 })
 ```
+
+### Email verification
+
+The plugin signs the user in to the Strapi admin account whose email matches the `email` returned by the provider. If the provider does not verify that the user owns that address, someone could sign in as an existing admin just by setting that email at the provider.
+
+For this reason the plugin requires the provider to return `email_verified: true` in the userinfo response. A missing claim is treated as unverified.
+
+Only set `OIDC_REQUIRE_EMAIL_VERIFIED: false` if your provider never returns `email_verified` **and** it guarantees that every account's email address belongs to that user (for example, a single-tenant corporate IdP where users cannot change their own email).
 
 ## 3. Sign in with your OIDC account
 ```

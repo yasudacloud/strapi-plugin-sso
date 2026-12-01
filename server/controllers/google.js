@@ -1,5 +1,6 @@
 import {Buffer} from 'buffer';
 import { getJson, postForm } from '../utils/http.js';
+import { assertGoogleEmailVerified } from '../utils/email-verification.js';
 import {randomUUID, getRandomValues} from 'node:crypto';
 import pkceChallenge from "pkce-challenge";
 
@@ -86,6 +87,9 @@ async function googleSignInCallback(ctx) {
     const response = await postForm(OAUTH_TOKEN_ENDPOINT, params)
     const userInfoEndpoint = `${OAUTH_USER_INFO_ENDPOINT}?access_token=${response.access_token}`
     const userResponse = await getJson(userInfoEndpoint)
+
+    // Only trust an email Google has verified before using it to select an admin account
+    assertGoogleEmailVerified(userResponse)
 
     // for GSuite
     if (config['GOOGLE_GSUITE_HD']) {

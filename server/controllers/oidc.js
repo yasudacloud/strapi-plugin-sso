@@ -1,5 +1,6 @@
 import {Buffer} from 'buffer';
 import { getJson, postForm } from '../utils/http.js';
+import { assertOidcEmailVerified } from '../utils/email-verification.js';
 import { randomUUID, getRandomValues } from 'node:crypto';
 import pkceChallenge from "pkce-challenge";
 
@@ -86,7 +87,10 @@ const oidcSignInCallback = async (ctx) => {
 
     const userResponse = await getJson(userInfoEndpoint, userInfoEndpointHeaders);
 
-    const email =  userResponse.email
+    // Only trust an email the provider has verified before using it to select an admin account
+    assertOidcEmailVerified(userResponse, config)
+
+    const email = userResponse.email
 
     // whitelist check
     await whitelistService.checkWhitelistForEmail(email)
