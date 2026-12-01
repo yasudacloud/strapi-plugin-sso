@@ -19,6 +19,8 @@
 
 Googleアカウント連携には`GET  /strapi-plugin-sso/google`と`GET /strapi-plugin-sso/google/callback`の2つを使用します。
 
+ログイン処理の前に、Googleのuserinfoが返すメールアドレスについて、`verified_email`または`email_verified`が真であることを確認します。Googleにより検証されていないメールアドレスでは管理画面にログインできません。
+
 [セットアップ](setup.md)が完了していれば、Webブラウザから`/strapi-plugin-sso/google`にアクセスすると既にGoogleアカウントを連携することが可能です。
 
 ### 既存のメールアドレスとGoogleのメールアドレスを分けたい場合

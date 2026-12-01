@@ -127,9 +127,9 @@ Of the above, the environment variable for the provider you wish to use is all t
 
 [Cognito Single Sign-On Specifications](https://github.com/yasudacloud/strapi-plugin-sso/blob/main/docs/ja/cognito/admin.md)
 
-TODO AzureAD Single Sign On Setup
+[Azure AD シングルサインオン セットアップ](https://github.com/yasudacloud/strapi-plugin-sso/blob/main/docs/ja/azuread/setup.md)
 
-TODO OIDC Single Sign On Setup
+[OIDC シングルサインオン セットアップ](https://github.com/yasudacloud/strapi-plugin-sso/blob/main/docs/ja/oidc/setup.md)
 
 # Demo
 
