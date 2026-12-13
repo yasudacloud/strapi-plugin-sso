@@ -4,6 +4,8 @@
 
 # Strapi plugin strapi-plugin-sso
 
+> **Maintenance of strapi-plugin-sso has ended.** See [End of maintenance](#end-of-maintenance) for details.
+
 This plugin can provide single sign-on.
 
 You will be able to log in to the administration screen using one of the following providers:
@@ -15,7 +17,21 @@ You will be able to log in to the administration screen using one of the followi
 
 Please read the [documents](#user-content-documentationenglish) for some precautions.
 
-**If possible, consider using the Gold Plan features.**
+**If possible, consider using the Enterprise Plan features.**
+
+# End of maintenance
+
+Maintenance of strapi-plugin-sso ended in December 2026.
+
+I will not provide bug fixes, security patches, or support for new Strapi versions. Issues and pull requests will not be reviewed.
+
+## Future use
+
+The plugin may still work on existing setups, but continued use is at your own risk.
+
+If you need this functionality going forward, please consider forking this repository and maintaining it yourself, or using Strapi's official Enterprise plan.
+
+Thank you to every developer, user, and bug reporter who contributed to this plugin.
 
 # Version
 
