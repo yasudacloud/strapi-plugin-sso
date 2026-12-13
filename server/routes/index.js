@@ -50,12 +50,32 @@ export default [
   {
     method: 'GET',
     path: '/sso-roles',
-    handler: 'role.find'
+    handler: 'role.find',
+    config: {
+      policies: [
+        {
+          name: 'admin::hasPermissions',
+          config: {
+            actions: ['plugin::strapi-plugin-sso.read'],
+          },
+        },
+      ],
+    },
   },
   {
     method: 'PUT',
     path: '/sso-roles',
-    handler: 'role.update'
+    handler: 'role.update',
+    config: {
+      policies: [
+        {
+          name: 'admin::hasPermissions',
+          config: {
+            actions: ['plugin::strapi-plugin-sso.update'],
+          },
+        },
+      ],
+    },
   },
   {
     method: 'GET',
@@ -77,15 +97,45 @@ export default [
     method: 'GET',
     path: '/whitelist',
     handler: 'whitelist.info',
+    config: {
+      policies: [
+        {
+          name: 'admin::hasPermissions',
+          config: {
+            actions: ['plugin::strapi-plugin-sso.read'],
+          },
+        },
+      ],
+    },
   },
   {
     method: 'POST',
     path: '/whitelist',
-    handler: 'whitelist.register'
+    handler: 'whitelist.register',
+    config: {
+      policies: [
+        {
+          name: 'admin::hasPermissions',
+          config: {
+            actions: ['plugin::strapi-plugin-sso.update'],
+          },
+        },
+      ],
+    },
   },
   {
     method: 'DELETE',
     path: '/whitelist/:id',
-    handler: 'whitelist.removeEmail'
+    handler: 'whitelist.removeEmail',
+    config: {
+      policies: [
+        {
+          name: 'admin::hasPermissions',
+          config: {
+            actions: ['plugin::strapi-plugin-sso.update'],
+          },
+        },
+      ],
+    },
   }
 ];
